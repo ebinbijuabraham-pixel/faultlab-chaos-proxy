@@ -165,6 +165,12 @@ describe('FaultLab Chaos Proxy & API Workflows', () => {
     assert.equal(summary.survivalRate, 66.7);
   });
 
+  it('returns HTTP 404 PROXY_ROUTE_NOT_FOUND when hitting an unconfigured proxy slug', async () => {
+    const res = await request(app).get('/proxy/non-existent-service').expect(404);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'PROXY_ROUTE_NOT_FOUND');
+  });
+
   it('executes burst traffic simulation and records retry metrics', async () => {
     await request(app)
       .post('/api/routes')

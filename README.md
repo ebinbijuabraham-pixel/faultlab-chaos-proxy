@@ -94,8 +94,8 @@ frigga-mern-assessment/
 
 1. **Clone the repository and install dependencies:**
    ```bash
-   git clone <YOUR_PUBLIC_GITHUB_REPO_URL>
-   cd frigga-mern-assessment
+   git clone https://github.com/ebinbijuabraham-pixel/faultlab-chaos-proxy.git
+   cd faultlab-chaos-proxy
 
    cd server && npm install
    cd ../client && npm install
@@ -146,13 +146,14 @@ cd server
 npm test
 ```
 
-**Verified Workflows (`7/7` passing):**
+**Verified Workflows (`8/8` passing):**
 - Database health & readiness reporting (`GET /api/health`).
 - SSRF security blocking against cloud metadata (`169.254.169.254`) and unauthorized localhost port probing (`localhost:6379`).
 - Zod boundary rejections for out-of-range fault percentages (`>100%`) and malformed MongoDB `ObjectId` route parameters.
 - Clean upstream pass-through and query parameter preservation when `chaosEnabled` is `false`.
 - Deterministic `100%` HTTP `503` fault + latency injection, partial `faultConfig` updates without overwriting sibling fields, and `100%` JSON corruption mutation.
 - Sliding-window `60s` rate limiting (`HTTP 429`) and `$facet` telemetry survival-rate math verification.
+- Structured `HTTP 404 PROXY_ROUTE_NOT_FOUND` handling for unconfigured proxy slugs.
 - Concurrent burst traffic simulation and retry metric aggregation (`POST /api/simulator/burst`).
 
 ### Known Limitations
